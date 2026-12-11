@@ -90,14 +90,14 @@ class ReportProcesses extends Component
 
                 foreach ($charge->timeouts as $timeout) {
                     $label = (string) $timeout->type;
-                    $hours = (float) $timeout->hours;
+                    $minutes = (float) $timeout->minutes;
 
                     if (!isset($this->deadtimeByType[$label])) {
                         $this->deadtimeByType[$label] = 0.0;
                     }
 
-                    $this->deadtimeByType[$label] += $hours;
-                    $this->totalDeadtime += $hours;
+                    $this->deadtimeByType[$label] += $minutes;
+                    $this->totalDeadtime += $minutes;
                 }
             }
         }
@@ -206,7 +206,7 @@ class ReportProcesses extends Component
                         $lpieces += $pieces;
                         $ldecimeters += $pieces * $decimeters;
                         foreach ($c->timeouts as $t) {
-                            $ldt += (float) $t->hours;
+                            $ldt += (float) $t->minutes;
                         }
                     }
                 }

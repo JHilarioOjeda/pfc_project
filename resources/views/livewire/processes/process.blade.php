@@ -215,9 +215,9 @@
                                         <span class="text-red-500 text-xs italic">@error("deadtime.{$ci}") {{ $message }} @enderror</span>
                                     </div>
                                     <div class="sm:w-1/3">
-                                        <p class="text-secondarycolor text-sm">Horas:</p>
-                                        <input wire:model="deadtime_hours.{{ $ci }}" type="number" step="0.01" class="inputcatalogues w-full">
-                                        <span class="text-red-500 text-xs italic">@error("deadtime_hours.{$ci}") {{ $message }} @enderror</span>
+                                        <p class="text-secondarycolor text-sm">Minutos:</p>
+                                        <input wire:model="deadtime_minutes.{{ $ci }}" type="number" step="1" min="1" class="inputcatalogues w-full">
+                                        <span class="text-red-500 text-xs italic">@error("deadtime_minutes.{$ci}") {{ $message }} @enderror</span>
                                     </div>
                                     <x-secondary-button class="w-fit h-[2rem]" wire:click="addDeadtime({{ $ci }})">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4 mr-1">
@@ -234,7 +234,7 @@
                                         <thead class="bg-gray-100 text-gray-600">
                                             <tr>
                                                 <th class="px-2 py-1 text-left">Razón</th>
-                                                <th class="px-2 py-1 text-center">Horas</th>
+                                                <th class="px-2 py-1 text-center">Minutos</th>
                                                 @if($process_selected->status !== 'finished' && $charge['status'] !== 'confirmed')
                                                     <th class="px-2 py-1 text-left">Acciones</th>
                                                 @endif
@@ -244,7 +244,7 @@
                                             @foreach($charge['timeouts'] ?? [] as $ti => $timeout)
                                                 <tr class="border-b last:border-b-0">
                                                     <td class="px-1 py-2">{{ $timeout['type'] }}</td>
-                                                    <td class="px-1 py-2 text-center">{{ round($timeout['hours'], 2) }}</td>
+                                                    <td class="px-1 py-2 text-center">{{ round($timeout['minutes']) }}</td>
                                                     @if($process_selected->status !== 'finished' && $charge['status'] !== 'confirmed' && in_array(Auth::user()->user_type, ['1', '4', '6']))
                                                         <td class="px-1 py-2">
                                                             <x-buttondelete class="!px-2 !py-1 text-xs" wire:click="removeDeadtime({{ $ci }}, {{ $ti }})">

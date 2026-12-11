@@ -129,14 +129,14 @@ class PFController extends Controller
 
             foreach ($process->charges->flatMap->timeouts as $timeout) {
                 $label = (string) $timeout->type;
-                $hours = (float) $timeout->hours;
+                $minutes = (float) $timeout->minutes;
 
                 if (!isset($deadtimeByType[$label])) {
                     $deadtimeByType[$label] = 0.0;
                 }
 
-                $deadtimeByType[$label] += $hours;
-                $totalDeadtime += $hours;
+                $deadtimeByType[$label] += $minutes;
+                $totalDeadtime += $minutes;
             }
         }
 

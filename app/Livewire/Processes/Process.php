@@ -29,7 +29,7 @@ class Process extends Component
     public $new_charge_quantity;
 
     // Tiempos muertos por carga (indexados por charge index)
-    public $deadtime = [], $deadtime_hours = [];
+    public $deadtime = [], $deadtime_minutes = [];
     // Ã­ndice de carga activo para tiempos muertos (null = ninguno expandido)
     public $deadtimeOpenCharge = null;
 
@@ -102,7 +102,7 @@ class Process extends Component
                 $timeouts[] = [
                     'id_timeout' => $t->id,
                     'type'       => $t->type,
-                    'hours'      => $t->hours,
+                    'minutes'    => $t->minutes,
                 ];
             }
             $this->chargesList[] = [
@@ -316,10 +316,10 @@ class Process extends Component
     {
         $this->validate([
             "deadtime.{$chargeIndex}"       => 'required',
-            "deadtime_hours.{$chargeIndex}" => 'required|numeric|min:0.01',
+            "deadtime_minutes.{$chargeIndex}" => 'required|integer|min:1',
         ], [], [
             "deadtime.{$chargeIndex}"       => 'Razón de tiempo muerto',
-            "deadtime_hours.{$chargeIndex}" => 'Tiempo en horas',
+            "deadtime_minutes.{$chargeIndex}" => 'Tiempo en minutos',
         ]);
 
         $item = $this->chargesList[$chargeIndex] ?? null;
@@ -330,17 +330,17 @@ class Process extends Component
         $timeout = Timeout::create([
             'id_charge' => $item['id_charge'],
             'type'      => $label,
-            'hours'     => $this->deadtime_hours[$chargeIndex],
+            'minutes'   => $this->deadtime_minutes[$chargeIndex],
         ]);
 
         $this->chargesList[$chargeIndex]['timeouts'][] = [
             'id_timeout' => $timeout->id,
             'type'       => $timeout->type,
-            'hours'      => $timeout->hours,
+            'minutes'    => $timeout->minutes,
         ];
 
         $this->deadtime[$chargeIndex]       = null;
-        $this->deadtime_hours[$chargeIndex] = null;
+        $this->deadtime_minutes[$chargeIndex] = null;
     }
 
     public function removeDeadtime($chargeIndex, $timeoutIndex)
