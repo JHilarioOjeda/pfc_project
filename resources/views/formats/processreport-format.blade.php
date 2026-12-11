@@ -216,7 +216,7 @@
                                     <th class="border border-black px-1 py-1 text-center">Decímetros trabajados</th>
                                     <th class="border border-black px-1 py-1 text-center">Inicio</th>
                                     <th class="border border-black px-1 py-1 text-center">Fin</th>
-                                    <th class="border border-black px-1 py-1 text-center">T. muerto (hrs)</th>
+                                    <th class="border border-black px-1 py-1 text-center">T. muerto (min)</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -248,7 +248,7 @@
                                     @else
                                         @foreach($charges as $ci => $charge)
                                             @php
-                                                $totalProcessDeadtime = $charges->sum(fn($c) => $c->timeouts->sum('hours'));
+                                                $totalProcessDeadtime = $charges->sum(fn($c) => $c->timeouts->sum('minutes'));
                                             @endphp
                                             <tr>
                                                 @if($ci === 0)
@@ -267,7 +267,7 @@
                                                     <td class="border border-black px-1 py-1 text-center" rowspan="{{ $charges->count() }}">{{ round($totalDecimetersWorked, 4) }}</td>
                                                     <td class="border border-black px-1 py-1 text-center" rowspan="{{ $charges->count() }}">{{ optional($process->start_date)->format('H:i') }}</td>
                                                     <td class="border border-black px-1 py-1 text-center" rowspan="{{ $charges->count() }}">{{ optional($process->finished_date)->format('H:i') }}</td>
-                                                    <td class="border border-black px-1 py-1 text-center" rowspan="{{ $charges->count() }}">{{ number_format($totalProcessDeadtime, 2) }}</td>
+                                                    <td class="border border-black px-1 py-1 text-center" rowspan="{{ $charges->count() }}">{{ number_format($totalProcessDeadtime) }}</td>
                                                 @endif
                                             </tr>
                                         @endforeach
@@ -291,19 +291,19 @@
                                 <thead class="bg-gray-100">
                                     <tr>
                                         <th class="border border-black px-2 py-1 text-left">Razón</th>
-                                        <th class="border border-black px-2 py-1 text-center">Horas</th>
+                                        <th class="border border-black px-2 py-1 text-center">Minutos</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($deadtimeByType as $type => $hours)
+                                    @foreach ($deadtimeByType as $type => $minutes)
                                         <tr>
                                             <td class="border border-black px-2 py-1">{{ $type }}</td>
-                                            <td class="border border-black px-2 py-1 text-center">{{ round($hours, 2) }}</td>
+                                            <td class="border border-black px-2 py-1 text-center">{{ round($minutes) }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
                             </table>
-                            <p class="mt-1"><span class="font-semibold">Total tiempo muerto:</span> {{ round($totalDeadtime, 2) }} hrs</p>
+                            <p class="mt-1"><span class="font-semibold">Total tiempo muerto:</span> {{ round($totalDeadtime) }} min</p>
                         @else
                             <p class="italic text-gray-600">No hay tiempos muertos registrados para los procesos seleccionados.</p>
                         @endif

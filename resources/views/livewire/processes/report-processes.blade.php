@@ -90,7 +90,7 @@
                         <p class="text-sm"><span class="font-semibold">Fecha:</span> {{ \Carbon\Carbon::parse($date)->format('d/m/Y') }}</p>
                         <p class="text-sm"><span class="font-semibold">Líderes con procesos:</span> {{ count($processesGrouped) }}</p>
                         <p class="text-sm"><span class="font-semibold">Total de procesos:</span> {{ $processCountAll }}</p>
-                        <p class="text-sm"><span class="font-semibold">Tiempo muerto total:</span> {{ round($totalDeadtimeAll, 2) }} hrs</p>
+                        <p class="text-sm"><span class="font-semibold">Tiempo muerto total:</span> {{ round($totalDeadtimeAll) }} min</p>
                         <p class="text-sm"><span class="font-semibold">Piezas totales trabajadas:</span> {{ round($totalPiecesAll, 2) }}</p>
                         <p class="text-sm"><span class="font-semibold">Decímetros totales trabajados:</span> {{ round($totalDecimetersAll, 4) }}</p>
                     </div>
@@ -100,7 +100,7 @@
                             @foreach($processesGrouped as $group)
                                 <div class="flex justify-between text-sm py-1 border-b border-gray-100">
                                     <span>{{ $group['leader_name'] }}</span>
-                                    <span class="font-semibold">{{ number_format($group['deadtime'], 2) }} hrs</span>
+                                    <span class="font-semibold">{{ number_format($group['deadtime']) }} min</span>
                                 </div>
                             @endforeach
                         </div>
@@ -112,7 +112,7 @@
                         <p class="font-semibold text-primarycolor mb-2">
                             {{ $group['leader_name'] }}
                             <span class="ml-2 text-xs font-normal text-gray-500">
-                                ({{ collect($group['processes'])->count() }} proceso(s) &middot; {{ number_format($group['deadtime'], 2) }} hrs TM)
+                                ({{ collect($group['processes'])->count() }} proceso(s) &middot; {{ number_format($group['deadtime']) }} min TM)
                             </span>
                         </p>
                         <div class="relative overflow-x-auto rounded-lg border border-gray-200">
@@ -131,7 +131,7 @@
                                         <th class="px-2 py-2 hidden md:table-cell text-center">Pzas totales proceso</th>
                                         <th class="px-2 py-2 hidden md:table-cell text-center">Decímetros trabajados</th>
                                         <th class="px-2 py-2 hidden md:table-cell text-center">Estatus carga</th>
-                                        <th class="px-2 py-2 hidden md:table-cell text-center">T. muerto (hrs)</th>
+                                        <th class="px-2 py-2 hidden md:table-cell text-center">T. muerto (min)</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -164,7 +164,7 @@
                                         @else
                                             @foreach($charges as $ci => $charge)
                                                 @php
-                                                    $chargeDeadtime = $charge->timeouts->sum('hours');
+                                                    $chargeDeadtime = $charge->timeouts->sum('minutes');
                                                     $statusLabel = match($charge->status) {
                                                         'created'   => 'Creada',
                                                         'liberated' => 'Liberada',
@@ -191,7 +191,7 @@
                                                         <td class="px-2 py-2 hidden md:table-cell text-center" rowspan="{{ $charges->count() }}">{{ round($totalDecimetersWorked, 4) }}</td>
                                                     @endif
                                                     <td class="px-2 py-2 hidden md:table-cell text-center">{{ $statusLabel }}</td>
-                                                    <td class="px-2 py-2 hidden md:table-cell text-center">{{ number_format($chargeDeadtime, 2) }}</td>
+                                                    <td class="px-2 py-2 hidden md:table-cell text-center">{{ number_format($chargeDeadtime) }}</td>
                                                 </tr>
                                             @endforeach
                                         @endif
@@ -219,7 +219,7 @@
                     @endphp
                     <p class="text-sm"><span class="font-semibold">Líder:</span> {{ $leaderName }}</p>
                     <p class="text-sm"><span class="font-semibold">Procesos encontrados:</span> {{ collect($processes)->count() }}</p>
-                    <p class="text-sm"><span class="font-semibold">Tiempo muerto total:</span> {{ round($totalDeadtime, 2) }} hrs</p>
+                    <p class="text-sm"><span class="font-semibold">Tiempo muerto total:</span> {{ round($totalDeadtime) }} min</p>
                     <p class="text-sm"><span class="font-semibold">Piezas totales trabajadas:</span> {{ round($totalPieces, 2) }}</p>
                     <p class="text-sm"><span class="font-semibold">Decímetros totales trabajados:</span> {{ round($totalDecimeters, 4) }}</p>
                 </div>
@@ -272,7 +272,7 @@
                                 <th class="px-2 py-2 hidden md:table-cell text-center">Pzas totales proceso</th>
                                 <th class="px-2 py-2 hidden md:table-cell text-center">Decímetros trabajados</th>
                                 <th class="px-2 py-2 hidden md:table-cell text-center">Estatus carga</th>
-                                <th class="px-2 py-2 hidden md:table-cell text-center">T. muerto (hrs)</th>
+                                <th class="px-2 py-2 hidden md:table-cell text-center">T. muerto (min)</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -305,7 +305,7 @@
                                 @else
                                     @foreach($charges as $ci => $charge)
                                         @php
-                                            $chargeDeadtime = $charge->timeouts->sum('hours');
+                                            $chargeDeadtime = $charge->timeouts->sum('minutes');
                                             $statusLabel = match($charge->status) {
                                                 'created'   => 'Creada',
                                                 'liberated' => 'Liberada',
@@ -332,7 +332,7 @@
                                                 <td class="px-2 py-2 hidden md:table-cell text-center" rowspan="{{ $charges->count() }}">{{ round($totalDecimetersWorked, 4) }}</td>
                                             @endif
                                             <td class="px-2 py-2 hidden md:table-cell text-center">{{ $statusLabel }}</td>
-                                            <td class="px-2 py-2 hidden md:table-cell text-center">{{ number_format($chargeDeadtime, 2) }}</td>
+                                            <td class="px-2 py-2 hidden md:table-cell text-center">{{ number_format($chargeDeadtime) }}</td>
                                         </tr>
                                     @endforeach
                                 @endif

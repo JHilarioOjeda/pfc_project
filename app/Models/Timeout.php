@@ -14,11 +14,11 @@ class Timeout extends Model
     protected $fillable = [
         'id_charge',
         'type',
-        'hours',
+        'minutes',
     ];
 
     protected $casts = [
-        'hours' => 'decimal:6',
+        'minutes' => 'integer',
     ];
 
     public function charge()
